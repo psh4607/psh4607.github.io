@@ -93,9 +93,9 @@ Google Photos에서 받은 정보는 사용자가 요청한 사진·동영상 �
 
 개발 및 비공개 테스트 버전에서 Google Photos 자동 재생을 연결하면 Google Play 서비스를 통해 photosambient.mediaitems와 profile 권한을 요청합니다. 계정을 구분하기 위해 Google 프로필(www.googleapis.com)에서 계정 식별자와 이름의 첫 글자를 읽습니다. 액자를 등록하기 위해 액자 이름과 무작위 요청 ID를 HTTPS로 photosambient.googleapis.com에 보냅니다. 링크와 QR 코드는 Google이 반환한 설정 주소를 엽니다. 이 링크는 다른 사람에게 공개하지 마세요.
 
-Google Photos 연결 화면을 열거나 다시 표시할 때 GitHub Pages의 공개 파일(https://psh4607.github.io/policy/digital-photo-frame/ambient-beta.json)을 HTTPS로 조회합니다. 이 파일에는 프로젝트 전체의 누적 OAuth 사용자 수와 한도, 개발자가 확인한 시각이 들어 있습니다. 앱은 이 요청에 사진, 계정 정보, 토큰이나 기기 식별자를 포함하지 않습니다. GitHub는 요청 시각과 IP 주소 등 통상적인 접속 정보를 처리할 수 있습니다.
+Google Photos에 새로 연결하기 위해 연결 화면을 열거나 다시 표시할 때 GitHub Pages의 공개 파일(https://psh4607.github.io/policy/digital-photo-frame/ambient-beta.json)을 HTTPS로 조회합니다. 이 파일에는 프로젝트 전체의 누적 OAuth 사용자 수와 한도, 개발자가 확인한 시각이 들어 있습니다. 앱은 이 요청에 사진, 계정 정보, 토큰이나 기기 식별자를 포함하지 않습니다. GitHub는 요청 시각과 IP 주소 등 통상적인 접속 정보를 처리할 수 있습니다.
 
-연결 화면이나 재생 화면이 활성화된 동안 Google이 권장하는 간격으로 선택 상태를 확인하고 현재 사진 목록을 조회합니다. 재생 중에는 Google의 googleusercontent.com 하위 도메인에서 화면 크기에 맞는 사진을 내려받아 메모리에 임시로 보관합니다. 새로고침 때 선택 해제된 사진을 제거하고 재생을 끝내면 표시하던 사진을 메모리에서 해제합니다. 오프라인 앨범은 만들지 않습니다.
+Google Photos를 연결하면 내 앨범, 앨범 상세, 연결 또는 재생 화면이 활성화된 동안 Google이 권장하는 간격으로 선택 상태를 확인합니다. 선택한 앨범의 식별자와 이름을 읽고, 표지와 앨범별 사진 목록을 조회합니다. 앨범을 열거나 새로고침할 때도 목록을 요청합니다. 표지, 썸네일, 확대 보기와 재생에 필요한 사진은 Google의 googleusercontent.com 하위 도메인에서 표시 크기에 맞게 내려받아 메모리에 임시로 보관합니다. 선택 해제를 확인하면 해당 앨범과 사진을 화면에서 제거합니다. 오프라인 앨범은 만들지 않습니다.
 
 계정 식별자, 이름 첫 글자, 액자 이름, 요청 및 기기 ID와 접근 토큰은 Android Keystore 키로 AES-GCM 암호화해 백업에서 제외된 앱 전용 공간에 저장합니다. Google Play 서비스를 통해 새 접근 토큰을 요청할 수 있습니다. 연결을 해제하면 기기의 연결 정보와 임시 사진을 지우고 Google Photos에 액자 삭제를 요청합니다. 삭제 여부를 확인할 수 없으면 Google Photos 설정에서 확인하세요. 나중에 재시도하기 위해 인증 정보를 남기지 않습니다. 연결 해제로 Google 계정 권한이 철회되거나 원본과 별도 Picker 복사본이 삭제되지는 않습니다.
 

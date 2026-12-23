@@ -80,3 +80,7 @@ Both policies cover optional account and frame registration, encrypted local cre
 ## 2026-12-23 Closed testing
 
 The Ambient connection screen reads `ambient-beta.json` anonymously. Update `used` and `checkedAt` together from the Google Auth Platform Audience counter for this project. The count is cumulative across unverified scopes. Never subtract disconnects or include account data. Keep this file separate from the app update policy.
+
+## 2026-12-23 Linked Google Photos albums
+
+The Korean and English policies describe selected album names and IDs, cover and thumbnail requests, full-screen previews and online playback in development and closed testing builds.
