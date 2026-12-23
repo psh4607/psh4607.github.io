@@ -21,7 +21,7 @@ The app refreshes the linked folder or system favorites collection when you open
 
 Long-pressing a linked album and choosing “Unlink album” copies the photos currently in that album to private internal app storage, then converts the same album to a manual album. After conversion, additions and deletions in the original album are no longer reflected automatically; gallery originals are not modified or deleted. The link remains until every photo has been copied and album storage is committed. If copying or saving fails, or you cancel during copying, the existing link and photo list are preserved and temporary copies created by the operation are cleaned up. Successfully converted internal copies follow the retention and deletion behavior below.
 
-Internal copies imported into manual albums retain the existing retention and deletion behavior. Direct Google Photos Picker imports are also unchanged. Google Photos Ambient sync is available for development testing only. Public builds do not request Ambient access.
+Internal copies imported into manual albums retain the existing retention and deletion behavior. Direct Google Photos Picker imports are also unchanged. Google Photos Ambient sync is available for development and closed testing only. Public builds do not request Ambient access.
 
 ## Photo and video manual albums (feature under development)
 
@@ -91,7 +91,9 @@ For Google Photos import, the app holds access tokens, selection session informa
 
 Information received from Google Photos is used for the photo and video imports, app album management, and frame playback you request. Photos, videos, and related information are not sold or used for advertising, analytics, or AI training. Use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements, and the [Google Photos API User Data and Developer Policy](https://developers.google.com/photos/support/api-policy).
 
-In development builds, connecting Google Photos for automatic playback requests photosambient.mediaitems and profile through Google Play services. The app reads a Google account identifier and an initial from the profile (www.googleapis.com) to distinguish accounts. It sends the frame name and a random request ID to photosambient.googleapis.com over HTTPS to register the frame. The link and QR code open the settings URL returned by Google. Keep this link private.
+In development and closed testing builds, connecting Google Photos for automatic playback requests photosambient.mediaitems and profile through Google Play services. The app reads a Google account identifier and an initial from the profile (www.googleapis.com) to distinguish accounts. It sends the frame name and a random request ID to photosambient.googleapis.com over HTTPS to register the frame. The link and QR code open the settings URL returned by Google. Keep this link private.
+
+When you open or return to the Google Photos connection screen, the app retrieves a public file from GitHub Pages (https://psh4607.github.io/policy/digital-photo-frame/ambient-beta.json) over HTTPS. This file shows the cumulative project-wide OAuth user count, the limit and when the developer checked the count. The request includes no photos, account information, tokens or device identifiers. GitHub may process standard connection information such as IP address and request time.
 
 While the connection screen or player is active, the app checks the selection at the interval Google recommends and retrieves the current photo list. It downloads display-sized photos from Google’s googleusercontent.com subdomains into temporary memory during playback. Deselected photos are dropped on refresh. Leaving playback clears the displayed image. No offline album is created.
 

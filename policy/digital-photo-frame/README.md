@@ -76,3 +76,7 @@ Both policies describe Google Play In-App Updates 2.1.0 metadata handling, the p
 ## 2026-12-23 Google Photos Ambient development builds
 
 Both policies cover optional account and frame registration, encrypted local credentials, temporary online playback and disconnection. This update does not announce a public release.
+
+## 2026-12-23 Closed testing
+
+The Ambient connection screen reads `ambient-beta.json` anonymously. Update `used` and `checkedAt` together from the Google Auth Platform Audience counter for this project. The count is cumulative across unverified scopes. Never subtract disconnects or include account data. Keep this file separate from the app update policy.

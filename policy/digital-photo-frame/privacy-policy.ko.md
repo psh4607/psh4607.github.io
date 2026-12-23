@@ -21,7 +21,7 @@ PSH4607은 디지털액자에서 사진·동영상과 설정을 어떻게 처리
 
 연결 앨범을 길게 눌러 ‘앨범 연결 해제’를 선택하면 현재 앨범에 있는 사진을 앱 전용 내부 저장소에 복사한 뒤 같은 앨범을 수동 앨범으로 전환합니다. 전환 후에는 원본 앨범의 사진 추가·삭제를 자동으로 반영하지 않으며, 갤러리 원본은 수정하거나 삭제하지 않습니다. 사진을 모두 복사하고 앨범 저장을 확정하기 전까지 연결을 유지합니다. 복사 또는 저장이 실패하거나 복사 중 취소하면 기존 연결과 사진 목록을 유지하며, 작업 중 만든 임시 복사본을 정리합니다. 정상 전환된 내부 복사본에는 아래 보관·삭제 방식이 적용됩니다.
 
-수동 앨범으로 가져온 내부 복사본에는 기존 보관·삭제 방식이 적용됩니다. Google Photos Picker 직접 가져오기 방식도 변경하지 않습니다. Google Photos Ambient 자동 동기화는 개발 테스트용으로만 제공하며 공개 버전에서는 Ambient 권한을 요청하지 않습니다.
+수동 앨범으로 가져온 내부 복사본에는 기존 보관·삭제 방식이 적용됩니다. Google Photos Picker 직접 가져오기 방식도 변경하지 않습니다. Google Photos Ambient 자동 동기화는 개발 및 비공개 테스트용으로만 제공하며 공개 버전에서는 Ambient 권한을 요청하지 않습니다.
 
 ## 사진·동영상 수동 앨범 (개발 중인 기능)
 
@@ -91,7 +91,9 @@ Google Photos 가져오기에서 앱은 접근 토큰, 선택 세션 정보와 �
 
 Google Photos에서 받은 정보는 사용자가 요청한 사진·동영상 가져오기, 앱 앨범 관리와 액자 재생에 사용합니다. 사진·동영상이나 관련 정보를 판매하거나 광고·분석·AI 학습에 사용하지 않습니다. Google API에서 받은 정보의 이용은 제한적 사용(Limited Use) 요건을 포함한 [Google API 서비스 사용자 데이터 정책](https://developers.google.com/terms/api-services-user-data-policy)과 [Google Photos API 사용자 데이터 및 개발자 정책](https://developers.google.com/photos/support/api-policy)을 따릅니다.
 
-개발 버전에서 Google Photos 자동 재생을 연결하면 Google Play 서비스를 통해 photosambient.mediaitems와 profile 권한을 요청합니다. 계정을 구분하기 위해 Google 프로필(www.googleapis.com)에서 계정 식별자와 이름의 첫 글자를 읽습니다. 액자를 등록하기 위해 액자 이름과 무작위 요청 ID를 HTTPS로 photosambient.googleapis.com에 보냅니다. 링크와 QR 코드는 Google이 반환한 설정 주소를 엽니다. 이 링크는 다른 사람에게 공개하지 마세요.
+개발 및 비공개 테스트 버전에서 Google Photos 자동 재생을 연결하면 Google Play 서비스를 통해 photosambient.mediaitems와 profile 권한을 요청합니다. 계정을 구분하기 위해 Google 프로필(www.googleapis.com)에서 계정 식별자와 이름의 첫 글자를 읽습니다. 액자를 등록하기 위해 액자 이름과 무작위 요청 ID를 HTTPS로 photosambient.googleapis.com에 보냅니다. 링크와 QR 코드는 Google이 반환한 설정 주소를 엽니다. 이 링크는 다른 사람에게 공개하지 마세요.
+
+Google Photos 연결 화면을 열거나 다시 표시할 때 GitHub Pages의 공개 파일(https://psh4607.github.io/policy/digital-photo-frame/ambient-beta.json)을 HTTPS로 조회합니다. 이 파일에는 프로젝트 전체의 누적 OAuth 사용자 수와 한도, 개발자가 확인한 시각이 들어 있습니다. 앱은 이 요청에 사진, 계정 정보, 토큰이나 기기 식별자를 포함하지 않습니다. GitHub는 요청 시각과 IP 주소 등 통상적인 접속 정보를 처리할 수 있습니다.
 
 연결 화면이나 재생 화면이 활성화된 동안 Google이 권장하는 간격으로 선택 상태를 확인하고 현재 사진 목록을 조회합니다. 재생 중에는 Google의 googleusercontent.com 하위 도메인에서 화면 크기에 맞는 사진을 내려받아 메모리에 임시로 보관합니다. 새로고침 때 선택 해제된 사진을 제거하고 재생을 끝내면 표시하던 사진을 메모리에서 해제합니다. 오프라인 앨범은 만들지 않습니다.
 
