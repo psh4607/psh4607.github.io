@@ -3,7 +3,7 @@
 - App: Digital Photo Frame / 디지털액자
 - Developer: PSH4607 (박성호)
 - Contact: [dev.psh30095@gmail.com](mailto:dev.psh30095@gmail.com)
-- Revision and effective date: October 15, 2026
+- Revision and effective date: December 23, 2026
 
 This policy explains how PSH4607 handles photos, videos, and settings in Digital Photo Frame. It covers the Android app's photo and video playback features and inquiries sent directly to the developer.
 
@@ -21,7 +21,7 @@ The app refreshes the linked folder or system favorites collection when you open
 
 Long-pressing a linked album and choosing “Unlink album” copies the photos currently in that album to private internal app storage, then converts the same album to a manual album. After conversion, additions and deletions in the original album are no longer reflected automatically; gallery originals are not modified or deleted. The link remains until every photo has been copied and album storage is committed. If copying or saving fails, or you cancel during copying, the existing link and photo list are preserved and temporary copies created by the operation are cleaned up. Successfully converted internal copies follow the retention and deletion behavior below.
 
-Internal copies imported into manual albums retain the existing retention and deletion behavior. Direct Google Photos Picker imports are also unchanged. Google Photos Ambient API integration awaits partner approval and is not provided; screens marked awaiting approval or coming soon do not request access or retrieve data for that feature.
+Internal copies imported into manual albums retain the existing retention and deletion behavior. Direct Google Photos Picker imports are also unchanged. Google Photos Ambient sync is available for development testing only. Public builds do not request Ambient access.
 
 ## Photo and video manual albums (feature under development)
 
@@ -75,7 +75,7 @@ The photo and video source screens offer the device gallery and external imports
 
 Flows that use the Android system photo picker access only the items you select and do not require broad photo access. Earlier picker-only screens and earlier options labelled Google Photos that opened the system picker use this method. They differ from the new direct Google Photos connection. The new photo source screen and direct Google Photos import are under development; publishing this policy does not establish an app release or completed Google authorization verification.
 
-Direct Google Photos import uses Google's account authorization and selection screens. The app requests only the `photospicker.mediaitems.readonly` scope to read media you select. It does not request access to your entire Google Photos library or albums, email or profile scopes, or a refresh token for offline access. You do not enter your Google account password into the app or provide it to the developer.
+Direct Google Photos import uses Google's account authorization and selection screens. For Picker import the app requests only the `photospicker.mediaitems.readonly` scope to read media you select. It does not request access to your entire Google Photos library or albums, email or profile scopes, or a refresh token for offline access. You do not enter your Google account password into the app or provide it to the developer.
 
 You can change or revoke photo permissions in device settings and remove Google access through [your Google account connections](https://myaccount.google.com/connections). Revoking permission or deleting originals may prevent playback of existing original references, but does not automatically delete copies already imported into the app. Later additions to or deletions from original albums are not automatically reflected after a manual import.
 
@@ -85,13 +85,17 @@ When updating from an earlier version, existing photos and playback state are mi
 
 The app does not send photos, videos, or playback settings to a developer-operated server. It does not use advertising or a separate crash-reporting SDK. The MediaPipe task usage and performance statistics described in the digital clock section are an exception to local-only processing. It declares internet access permission for direct Google Photos, OneDrive, and Dropbox integration, that SDK communication, and update and remote-policy checks. Imported photos and videos can be played offline, subject to the mandatory-update restrictions described below.
 
-If you choose Google Photos, the app obtains an access token through Google Play services authorization and uses HTTPS to create a Google Photos Picker session, check whether selection is complete, and retrieve selected items. API requests go to `photospicker.googleapis.com`, and photo and video downloads go to Google's `googleusercontent.com` subdomains. The token authenticates these requests, and photos and videos are downloaded from Google to your device. Google's services and your browser participate in authorization and photo selection; their processing is subject to the [Google Privacy Policy](https://policies.google.com/privacy).
+If you choose Google Photos Picker import, the app obtains an access token through Google Play services authorization and uses HTTPS to create a Google Photos Picker session, check whether selection is complete, and retrieve selected items. API requests go to `photospicker.googleapis.com`, and photo and video downloads go to Google's `googleusercontent.com` subdomains. The token authenticates these requests, and photos and videos are downloaded from Google to your device. Google's services and your browser participate in authorization and photo selection; their processing is subject to the [Google Privacy Policy](https://policies.google.com/privacy).
 
 For Google Photos import, the app holds access tokens, selection session information, and temporary download URLs in memory during the operation, without saving them to files or databases. Account and authorization state managed by Google Play services and your browser follows those services' behavior and settings. Google Photos media identifiers used to detect duplicate imports are stored with the photo list in the app's internal database. The app does not obtain or store a separate refresh token.
 
 Information received from Google Photos is used for the photo and video imports, app album management, and frame playback you request. Photos, videos, and related information are not sold or used for advertising, analytics, or AI training. Use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements, and the [Google Photos API User Data and Developer Policy](https://developers.google.com/photos/support/api-policy).
 
-Google Photos album auto-sync and Ambient API integration are not currently provided. Items marked as coming soon describe future designs; they do not request access or retrieve data for those features.
+In development builds, connecting Google Photos for automatic playback requests photosambient.mediaitems and profile through Google Play services. The app reads a Google account identifier and an initial from the profile (www.googleapis.com) to distinguish accounts. It sends the frame name and a random request ID to photosambient.googleapis.com over HTTPS to register the frame. The link and QR code open the settings URL returned by Google. Keep this link private.
+
+While the connection screen or player is active, the app checks the selection at the interval Google recommends and retrieves the current photo list. It downloads display-sized photos from Google’s googleusercontent.com subdomains into temporary memory during playback. Deselected photos are dropped on refresh. Leaving playback clears the displayed image. No offline album is created.
+
+The app saves the account identifier, initial, frame name, request and device IDs and access token in private storage excluded from backup, encrypted with AES-GCM using an Android Keystore key. It can request a new access token through Google Play services. Disconnecting clears local connection data and temporary photos and attempts to remove the frame from Google Photos. If removal cannot be confirmed, check Google Photos settings. No credentials are retained for later retries. Disconnecting does not revoke Google account permissions or delete originals or separate Picker imports.
 
 Cloud photo selection through the system photo picker depends on the photo provider connected to your device and is subject to that provider's privacy policy.
 

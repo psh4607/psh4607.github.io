@@ -3,7 +3,7 @@
 - App homepage (English and Korean): https://psh4607.github.io/policy/digital-photo-frame/home.html
 - English: https://psh4607.github.io/policy/digital-photo-frame/
 - Korean: https://psh4607.github.io/policy/digital-photo-frame/ko.html
-- Policy revision and effective date: October 15, 2026. Support emails and attachments are deleted within 90 days after the inquiry is closed.
+- Policy revision and effective date: December 23, 2026. Support emails and attachments are deleted within 90 days after the inquiry is closed.
 - The policy distinguishes the single-list app from the named-album app by the presence of an album management screen, not by a broad version-number range. Cancellation is available while copying photos and disabled while the album save is finalized. Publishing a policy revision does not establish that an app update has shipped.
 
 The Markdown files are the editable source; index.html and ko.html are static rendered copies. Regenerate both HTML files when updating the corresponding Markdown. No client-side JavaScript, analytics, or external fonts are used. These files are independent of the existing policy/gcp pages.
@@ -72,3 +72,7 @@ Both policies disclose MediaPipe Tasks Android 0.10.35 task usage, performance, 
 ## 2026-10-15 in-app updates and remote policy
 
 Both policies describe Google Play In-App Updates 2.1.0 metadata handling, the public HTTPS update-policy JSON without URL parameters or app-generated identifiers, locally persisted policy/revision/confirmed mandatory target/deferrals, optional Settings-only prompts, and confirmed mandatory-update restrictions. Existing MediaPipe statistics and other disclosures are preserved. Publishing the policy does not establish an app release or Play Console Data safety approval. The initial `update-policy.json` revision 1 enables the policy with minimum version 0 and no release overrides; it blocks no installed version and leaves optional updates Flexible by default.
+
+## 2026-12-23 Google Photos Ambient development builds
+
+Both policies cover optional account and frame registration, encrypted local credentials, temporary online playback and disconnection. This update does not announce a public release.
