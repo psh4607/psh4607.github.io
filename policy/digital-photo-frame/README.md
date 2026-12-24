@@ -88,3 +88,5 @@ The Korean and English policies describe selected album names and IDs, cover and
 ## 2026-12-24 Google Photos Ambient
 
 The policy describes the optional encrypted photo cache for development and closed testing builds that include its switch. Existing connections remain memory-only until enabled. This update does not publish an app build.
+
+The album management section describes encrypted aliases, hashed references for covers and playback, selection changes and explicit Picker copies.
