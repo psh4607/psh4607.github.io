@@ -3,7 +3,7 @@
 - App homepage (English and Korean): https://psh4607.github.io/policy/digital-photo-frame/home.html
 - English: https://psh4607.github.io/policy/digital-photo-frame/
 - Korean: https://psh4607.github.io/policy/digital-photo-frame/ko.html
-- Policy revision and effective date: December 23, 2026. Support emails and attachments are deleted within 90 days after the inquiry is closed.
+- Policy revision and effective date: December 24, 2026. Support emails and attachments are deleted within 90 days after the inquiry is closed.
 - The policy distinguishes the single-list app from the named-album app by the presence of an album management screen, not by a broad version-number range. Cancellation is available while copying photos and disabled while the album save is finalized. Publishing a policy revision does not establish that an app update has shipped.
 
 The Markdown files are the editable source; index.html and ko.html are static rendered copies. Regenerate both HTML files when updating the corresponding Markdown. No client-side JavaScript, analytics, or external fonts are used. These files are independent of the existing policy/gcp pages.
@@ -84,3 +84,7 @@ The Ambient connection screen reads `ambient-beta.json` anonymously. Update `use
 ## 2026-12-23 Linked Google Photos albums
 
 The Korean and English policies describe selected album names and IDs, cover and thumbnail requests, full-screen previews and online playback in development and closed testing builds.
+
+## 2026-12-24 Google Photos Ambient
+
+The policy describes the optional encrypted photo cache for development and closed testing builds that include its switch. Existing connections remain memory-only until enabled. This update does not publish an app build.
